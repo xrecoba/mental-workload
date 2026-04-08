@@ -1,0 +1,11 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "color-no-invalid-hex":              true,
+    "declaration-no-important":          true,
+    "selector-id-pattern":               null,
+    "custom-property-empty-line-before": null,
+    "comment-empty-line-before":         null,
+    "alpha-value-notation":              null
+  }
+}

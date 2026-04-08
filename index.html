@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Women's Mental Workload Study</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">MentalLoad<span>Study</span></div>
+      <p class="header-subtitle">Research on Women's Cognitive & Emotional Labor</p>
+    </div>
+  </header>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-container" id="progressContainer" hidden>
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <span class="progress-label" id="progressLabel">Section 1 of 6</span>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ─────────────── SECTION 0: WELCOME ─────────────── -->
+    <section class="survey-section active" id="section-0">
+      <div class="card intro-card">
+        <div class="intro-icon">🧠</div>
+        <h1>Women's Mental Workload Study</h1>
+        <p class="lead">
+          This study explores the <strong>cognitive and emotional burden</strong> that women
+          carry across professional, domestic, caregiving, and relational domains — often
+          referred to as the "mental load" or "invisible labor."
+        </p>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-icon">⏱</span>
+            <span>~10–15 minutes</span>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">🔒</span>
+            <span>Anonymous &amp; confidential</span>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">📊</span>
+            <span>For research purposes only</span>
+          </div>
+        </div>
+        <div class="consent-box">
+          <h2>Informed Consent</h2>
+          <p>
+            Your participation is entirely voluntary. No personally identifying information
+            is collected. Responses are stored only in your browser and can be exported as a
+            CSV file at the end. You may stop at any time without consequence.
+          </p>
+          <label class="checkbox-label">
+            <input type="checkbox" id="consentCheck" />
+            <span class="checkmark"></span>
+            I have read the above and I agree to participate in this study.
+          </label>
+          <p id="consentError" class="field-error" hidden>Please indicate your consent to continue.</p>
+        </div>
+        <button class="btn btn-primary btn-large" onclick="startSurvey()">
+          Begin Survey →
+        </button>
+      </div>
+    </section>
+
+    <!-- ─────────────── SECTION 1: DEMOGRAPHICS ─────────────── -->
+    <section class="survey-section" id="section-1">
+      <div class="card">
+        <div class="section-header">
+          <span class="section-badge">Section 1 / 6</span>
+          <h2>About You</h2>
+          <p class="section-desc">Basic background information to help us contextualise your responses.</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required">What is your age range?</label>
+          <div class="radio-group" data-field="age">
+            <label class="radio-card"><input type="radio" name="age" value="18-24" /><span>18–24</span></label>
+            <label class="radio-card"><input type="radio" name="age" value="25-34" /><span>25–34</span></label>
+            <label class="radio-card"><input type="radio" name="age" value="35-44" /><span>35–44</span></label>
+            <label class="radio-card"><input type="radio" name="age" value="45-54" /><span>45–54</span></label>
+            <label class="radio-card"><input type="radio" name="age" value="55-64" /><span>55–64</span></label>
+            <label class="radio-card"><input type="radio" name="age" value="65+" /><span>65+</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required">What is your current employment status?</label>
+          <div class="radio-group" data-field="employment">
+            <label class="radio-card"><input type="radio" name="employment" value="full-time" /><span>Employed full-time</span></label>
+            <label class="radio-card"><input type="radio" name="employment" value="part-time" /><span>Employed part-time</span></label>
+            <label class="radio-card"><input type="radio" name="employment" value="self-employed" /><span>Self-employed / Freelance</span></label>
+            <label class="radio-card"><input type="radio" name="employment" value="homemaker" /><span>Stay-at-home / Homemaker</span></label>
+            <label class="radio-card"><input type="radio" name="employment" value="student" /><span>Student</span></label>
+            <label class="radio-card"><input type="radio" name="employment" value="unemployed" /><span>Unemployed / Job-seeking</span></label>
+            <label class="radio-card"><input type="radio" name="employment" value="retired" /><span>Retired</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required">What is your relationship / household status?</label>
+          <div class="radio-group" data-field="relationship">
+            <label class="radio-card"><input type="radio" name="relationship" value="single" /><span>Single, living alone</span></label>
+            <label class="radio-card"><input type="radio" name="relationship" value="single-shared" /><span>Single, shared household</span></label>
+            <label class="radio-card"><input type="radio" name="relationship" value="partnered-no-cohabitation" /><span>In a relationship, not cohabiting</span></label>
+            <label class="radio-card"><input type="radio" name="relationship" value="partnered-cohabiting" /><span>Cohabiting with a partner</span></label>
+            <label class="radio-card"><input type="radio" name="relationship" value="married" /><span>Married / Civil partnership</span></label>
+            <label class="radio-card"><input type="radio" name="relationship" value="separated-divorced" /><span>Separated / Divorced</span></label>
+            <label class="radio-card"><input type="radio" name="relationship" value="widowed" /><span>Widowed</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required">Do you have dependent children (under 18) living with you?</label>
+          <div class="radio-group" data-field="children">
+            <label class="radio-card"><input type="radio" name="children" value="none" /><span>No</span></label>
+            <label class="radio-card"><input type="radio" name="children" value="1" /><span>Yes — 1 child</span></label>
+            <label class="radio-card"><input type="radio" name="children" value="2" /><span>Yes — 2 children</span></label>
+            <label class="radio-card"><input type="radio" name="children" value="3+" /><span>Yes — 3 or more</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required">Do you provide regular care for an elderly, ill, or disabled person?</label>
+          <div class="radio-group" data-field="eldercare">
+            <label class="radio-card"><input type="radio" name="eldercare" value="yes" /><span>Yes</span></label>
+            <label class="radio-card"><input type="radio" name="eldercare" value="no" /><span>No</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required">What is your highest completed level of education?</label>
+          <div class="radio-group" data-field="education">
+            <label class="radio-card"><input type="radio" name="education" value="secondary" /><span>Secondary / High school</span></label>
+            <label class="radio-card"><input type="radio" name="education" value="vocational" /><span>Vocational / Technical</span></label>
+            <label class="radio-card"><input type="radio" name="education" value="undergraduate" /><span>Undergraduate degree</span></label>
+            <label class="radio-card"><input type="radio" name="education" value="postgraduate" /><span>Postgraduate degree</span></label>
+            <label class="radio-card"><input type="radio" name="education" value="doctoral" /><span>Doctoral degree</span></label>
+            <label class="radio-card"><input type="radio" name="education" value="other" /><span>Other</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="country">Country / Region of Residence</label>
+          <input type="text" id="country" name="country" class="text-input" placeholder="e.g. United Kingdom" />
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─────────────── SECTION 2: PROFESSIONAL LIFE ─────────────── -->
+    <section class="survey-section" id="section-2">
+      <div class="card">
+        <div class="section-header">
+          <span class="section-badge">Section 2 / 6</span>
+          <h2>Professional Life</h2>
+          <p class="section-desc">About your work environment and work-related mental activity. If not currently employed, answer based on your most recent role or skip where not applicable.</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">How many hours per week do you typically work (paid or unpaid)?</label>
+          <div class="radio-group" data-field="work_hours">
+            <label class="radio-card"><input type="radio" name="work_hours" value="0" /><span>0 (not working)</span></label>
+            <label class="radio-card"><input type="radio" name="work_hours" value="1-20" /><span>1–20 hrs</span></label>
+            <label class="radio-card"><input type="radio" name="work_hours" value="21-35" /><span>21–35 hrs</span></label>
+            <label class="radio-card"><input type="radio" name="work_hours" value="36-45" /><span>36–45 hrs</span></label>
+            <label class="radio-card"><input type="radio" name="work_hours" value="46-55" /><span>46–55 hrs</span></label>
+            <label class="radio-card"><input type="radio" name="work_hours" value="56+" /><span>56+ hrs</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">What is your current work arrangement?</label>
+          <div class="radio-group" data-field="work_arrangement">
+            <label class="radio-card"><input type="radio" name="work_arrangement" value="in-person" /><span>In-person / On-site</span></label>
+            <label class="radio-card"><input type="radio" name="work_arrangement" value="remote" /><span>Fully remote</span></label>
+            <label class="radio-card"><input type="radio" name="work_arrangement" value="hybrid" /><span>Hybrid</span></label>
+            <label class="radio-card"><input type="radio" name="work_arrangement" value="n-a" /><span>Not applicable</span></label>
+          </div>
+        </div>
+
+        <div class="likert-intro">
+          <p>Rate your agreement with the following statements. <strong>1 = Never / Strongly disagree &nbsp;→&nbsp; 5 = Always / Strongly agree</strong></p>
+        </div>
+
+        <div class="form-group likert-group" data-field="work_l1">
+          <label class="form-label">I think about work tasks, emails, or responsibilities during non-work hours.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="work_l1" value="1" /><span>1</span></label>
+              <label><input type="radio" name="work_l1" value="2" /><span>2</span></label>
+              <label><input type="radio" name="work_l1" value="3" /><span>3</span></label>
+              <label><input type="radio" name="work_l1" value="4" /><span>4</span></label>
+              <label><input type="radio" name="work_l1" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="work_l2">
+          <label class="form-label">I feel responsible for anticipating needs and proactively solving problems at work.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="work_l2" value="1" /><span>1</span></label>
+              <label><input type="radio" name="work_l2" value="2" /><span>2</span></label>
+              <label><input type="radio" name="work_l2" value="3" /><span>3</span></label>
+              <label><input type="radio" name="work_l2" value="4" /><span>4</span></label>
+              <label><input type="radio" name="work_l2" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="work_l3">
+          <label class="form-label">I take on organisational or administrative tasks at work that go beyond my formal job description.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="work_l3" value="1" /><span>1</span></label>
+              <label><input type="radio" name="work_l3" value="2" /><span>2</span></label>
+              <label><input type="radio" name="work_l3" value="3" /><span>3</span></label>
+              <label><input type="radio" name="work_l3" value="4" /><span>4</span></label>
+              <label><input type="radio" name="work_l3" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="work_l4">
+          <label class="form-label">My work responsibilities reduce my cognitive availability during personal or family time.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="work_l4" value="1" /><span>1</span></label>
+              <label><input type="radio" name="work_l4" value="2" /><span>2</span></label>
+              <label><input type="radio" name="work_l4" value="3" /><span>3</span></label>
+              <label><input type="radio" name="work_l4" value="4" /><span>4</span></label>
+              <label><input type="radio" name="work_l4" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─────────────── SECTION 3: HOUSEHOLD MENTAL LOAD ─────────────── -->
+    <section class="survey-section" id="section-3">
+      <div class="card">
+        <div class="section-header">
+          <span class="section-badge">Section 3 / 6</span>
+          <h2>Household &amp; Domestic Mental Load</h2>
+          <p class="section-desc">These questions concern the cognitive effort involved in managing a household — the planning, tracking, and anticipating that often goes unacknowledged.</p>
+        </div>
+
+        <div class="likert-intro">
+          <p>Rate your agreement with each statement. <strong>1 = Never / Strongly disagree &nbsp;→&nbsp; 5 = Always / Strongly agree</strong></p>
+        </div>
+
+        <div class="form-group likert-group" data-field="hh_l1">
+          <label class="form-label">I am primarily responsible for planning and coordinating household tasks (cleaning, cooking, maintenance, etc.).</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="hh_l1" value="1" /><span>1</span></label>
+              <label><input type="radio" name="hh_l1" value="2" /><span>2</span></label>
+              <label><input type="radio" name="hh_l1" value="3" /><span>3</span></label>
+              <label><input type="radio" name="hh_l1" value="4" /><span>4</span></label>
+              <label><input type="radio" name="hh_l1" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="hh_l2">
+          <label class="form-label">I monitor household supplies and anticipate when items need to be bought or replaced.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="hh_l2" value="1" /><span>1</span></label>
+              <label><input type="radio" name="hh_l2" value="2" /><span>2</span></label>
+              <label><input type="radio" name="hh_l2" value="3" /><span>3</span></label>
+              <label><input type="radio" name="hh_l2" value="4" /><span>4</span></label>
+              <label><input type="radio" name="hh_l2" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="hh_l3">
+          <label class="form-label">I organise and manage household and family schedules (appointments, events, activities).</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="hh_l3" value="1" /><span>1</span></label>
+              <label><input type="radio" name="hh_l3" value="2" /><span>2</span></label>
+              <label><input type="radio" name="hh_l3" value="3" /><span>3</span></label>
+              <label><input type="radio" name="hh_l3" value="4" /><span>4</span></label>
+              <label><input type="radio" name="hh_l3" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="hh_l4">
+          <label class="form-label">I research and make decisions about household purchases, services, or upgrades.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="hh_l4" value="1" /><span>1</span></label>
+              <label><input type="radio" name="hh_l4" value="2" /><span>2</span></label>
+              <label><input type="radio" name="hh_l4" value="3" /><span>3</span></label>
+              <label><input type="radio" name="hh_l4" value="4" /><span>4</span></label>
+              <label><input type="radio" name="hh_l4" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="hh_l5">
+          <label class="form-label">I anticipate household problems before they occur (e.g. repairs, shortages, logistical conflicts).</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="hh_l5" value="1" /><span>1</span></label>
+              <label><input type="radio" name="hh_l5" value="2" /><span>2</span></label>
+              <label><input type="radio" name="hh_l5" value="3" /><span>3</span></label>
+              <label><input type="radio" name="hh_l5" value="4" /><span>4</span></label>
+              <label><input type="radio" name="hh_l5" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="hh_l6">
+          <label class="form-label">I maintain a continuous mental list of things that need to be done at home.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="hh_l6" value="1" /><span>1</span></label>
+              <label><input type="radio" name="hh_l6" value="2" /><span>2</span></label>
+              <label><input type="radio" name="hh_l6" value="3" /><span>3</span></label>
+              <label><input type="radio" name="hh_l6" value="4" /><span>4</span></label>
+              <label><input type="radio" name="hh_l6" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="hh_l7">
+          <label class="form-label">Household management occupies significant mental bandwidth even when I am not actively doing housework.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="hh_l7" value="1" /><span>1</span></label>
+              <label><input type="radio" name="hh_l7" value="2" /><span>2</span></label>
+              <label><input type="radio" name="hh_l7" value="3" /><span>3</span></label>
+              <label><input type="radio" name="hh_l7" value="4" /><span>4</span></label>
+              <label><input type="radio" name="hh_l7" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="hh_l8">
+          <label class="form-label">Other people in my household are equally involved in planning and coordinating domestic life.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="hh_l8" value="1" /><span>1</span></label>
+              <label><input type="radio" name="hh_l8" value="2" /><span>2</span></label>
+              <label><input type="radio" name="hh_l8" value="3" /><span>3</span></label>
+              <label><input type="radio" name="hh_l8" value="4" /><span>4</span></label>
+              <label><input type="radio" name="hh_l8" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─────────────── SECTION 4: CAREGIVING ─────────────── -->
+    <section class="survey-section" id="section-4">
+      <div class="card">
+        <div class="section-header">
+          <span class="section-badge">Section 4 / 6</span>
+          <h2>Caregiving Responsibilities</h2>
+          <p class="section-desc">These questions address the mental load involved in caring for children, elderly relatives, or other dependents. Select "Not applicable" where relevant.</p>
+        </div>
+
+        <div class="likert-intro">
+          <p>Rate your agreement with each statement. <strong>1 = Never / Strongly disagree &nbsp;→&nbsp; 5 = Always / Strongly agree &nbsp;&nbsp; 0 = Not applicable</strong></p>
+        </div>
+
+        <div class="form-group likert-group" data-field="care_l1">
+          <label class="form-label">I coordinate childcare logistics, school schedules, and children's activities.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="care_l1" value="0" /><span class="na-label">N/A</span></label>
+              <label><input type="radio" name="care_l1" value="1" /><span>1</span></label>
+              <label><input type="radio" name="care_l1" value="2" /><span>2</span></label>
+              <label><input type="radio" name="care_l1" value="3" /><span>3</span></label>
+              <label><input type="radio" name="care_l1" value="4" /><span>4</span></label>
+              <label><input type="radio" name="care_l1" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="care_l2">
+          <label class="form-label">I track medical appointments and health needs for family members in my care.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="care_l2" value="0" /><span class="na-label">N/A</span></label>
+              <label><input type="radio" name="care_l2" value="1" /><span>1</span></label>
+              <label><input type="radio" name="care_l2" value="2" /><span>2</span></label>
+              <label><input type="radio" name="care_l2" value="3" /><span>3</span></label>
+              <label><input type="radio" name="care_l2" value="4" /><span>4</span></label>
+              <label><input type="radio" name="care_l2" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="care_l3">
+          <label class="form-label">I am the primary point of contact for my children's school, teachers, or extracurricular activities.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="care_l3" value="0" /><span class="na-label">N/A</span></label>
+              <label><input type="radio" name="care_l3" value="1" /><span>1</span></label>
+              <label><input type="radio" name="care_l3" value="2" /><span>2</span></label>
+              <label><input type="radio" name="care_l3" value="3" /><span>3</span></label>
+              <label><input type="radio" name="care_l3" value="4" /><span>4</span></label>
+              <label><input type="radio" name="care_l3" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="care_l4">
+          <label class="form-label">I manage care arrangements and day-to-day needs for an elderly or disabled relative.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="care_l4" value="0" /><span class="na-label">N/A</span></label>
+              <label><input type="radio" name="care_l4" value="1" /><span>1</span></label>
+              <label><input type="radio" name="care_l4" value="2" /><span>2</span></label>
+              <label><input type="radio" name="care_l4" value="3" /><span>3</span></label>
+              <label><input type="radio" name="care_l4" value="4" /><span>4</span></label>
+              <label><input type="radio" name="care_l4" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="care_l5">
+          <label class="form-label">Caregiving responsibilities occupy significant mental space throughout my day, even when I am not physically caregiving.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="care_l5" value="0" /><span class="na-label">N/A</span></label>
+              <label><input type="radio" name="care_l5" value="1" /><span>1</span></label>
+              <label><input type="radio" name="care_l5" value="2" /><span>2</span></label>
+              <label><input type="radio" name="care_l5" value="3" /><span>3</span></label>
+              <label><input type="radio" name="care_l5" value="4" /><span>4</span></label>
+              <label><input type="radio" name="care_l5" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="care_l6">
+          <label class="form-label">I worry about the wellbeing of those in my care even when I am away from them or engaged in other activities.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="care_l6" value="0" /><span class="na-label">N/A</span></label>
+              <label><input type="radio" name="care_l6" value="1" /><span>1</span></label>
+              <label><input type="radio" name="care_l6" value="2" /><span>2</span></label>
+              <label><input type="radio" name="care_l6" value="3" /><span>3</span></label>
+              <label><input type="radio" name="care_l6" value="4" /><span>4</span></label>
+              <label><input type="radio" name="care_l6" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─────────────── SECTION 5: EMOTIONAL LABOR ─────────────── -->
+    <section class="survey-section" id="section-5">
+      <div class="card">
+        <div class="section-header">
+          <span class="section-badge">Section 5 / 6</span>
+          <h2>Emotional Labor</h2>
+          <p class="section-desc">Emotional labor refers to the effort involved in managing one's own emotions and the emotions of others, maintaining relational harmony, and providing ongoing support.</p>
+        </div>
+
+        <div class="likert-intro">
+          <p>Rate your agreement with each statement. <strong>1 = Never / Strongly disagree &nbsp;→&nbsp; 5 = Always / Strongly agree</strong></p>
+        </div>
+
+        <div class="form-group likert-group" data-field="el_l1">
+          <label class="form-label">I actively work to maintain a positive emotional atmosphere in my home or close relationships.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="el_l1" value="1" /><span>1</span></label>
+              <label><input type="radio" name="el_l1" value="2" /><span>2</span></label>
+              <label><input type="radio" name="el_l1" value="3" /><span>3</span></label>
+              <label><input type="radio" name="el_l1" value="4" /><span>4</span></label>
+              <label><input type="radio" name="el_l1" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="el_l2">
+          <label class="form-label">I frequently monitor and respond to the emotional states of people around me.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="el_l2" value="1" /><span>1</span></label>
+              <label><input type="radio" name="el_l2" value="2" /><span>2</span></label>
+              <label><input type="radio" name="el_l2" value="3" /><span>3</span></label>
+              <label><input type="radio" name="el_l2" value="4" /><span>4</span></label>
+              <label><input type="radio" name="el_l2" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="el_l3">
+          <label class="form-label">I suppress or regulate my own emotions in order to avoid conflict or maintain harmony.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="el_l3" value="1" /><span>1</span></label>
+              <label><input type="radio" name="el_l3" value="2" /><span>2</span></label>
+              <label><input type="radio" name="el_l3" value="3" /><span>3</span></label>
+              <label><input type="radio" name="el_l3" value="4" /><span>4</span></label>
+              <label><input type="radio" name="el_l3" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="el_l4">
+          <label class="form-label">I feel responsible for resolving conflicts or managing interpersonal tensions in my household or relationships.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="el_l4" value="1" /><span>1</span></label>
+              <label><input type="radio" name="el_l4" value="2" /><span>2</span></label>
+              <label><input type="radio" name="el_l4" value="3" /><span>3</span></label>
+              <label><input type="radio" name="el_l4" value="4" /><span>4</span></label>
+              <label><input type="radio" name="el_l4" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="el_l5">
+          <label class="form-label">I provide emotional support to others more than I receive it.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="el_l5" value="1" /><span>1</span></label>
+              <label><input type="radio" name="el_l5" value="2" /><span>2</span></label>
+              <label><input type="radio" name="el_l5" value="3" /><span>3</span></label>
+              <label><input type="radio" name="el_l5" value="4" /><span>4</span></label>
+              <label><input type="radio" name="el_l5" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="el_l6">
+          <label class="form-label">Providing emotional support to others leaves me feeling drained or depleted.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="el_l6" value="1" /><span>1</span></label>
+              <label><input type="radio" name="el_l6" value="2" /><span>2</span></label>
+              <label><input type="radio" name="el_l6" value="3" /><span>3</span></label>
+              <label><input type="radio" name="el_l6" value="4" /><span>4</span></label>
+              <label><input type="radio" name="el_l6" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─────────────── SECTION 6: COGNITIVE LOAD & WELLBEING ─────────────── -->
+    <section class="survey-section" id="section-6">
+      <div class="card">
+        <div class="section-header">
+          <span class="section-badge">Section 6 / 6</span>
+          <h2>Cognitive Load &amp; Wellbeing</h2>
+          <p class="section-desc">This final section uses dimensions adapted from the NASA Task Load Index (NASA-TLX) alongside broader wellbeing indicators.</p>
+        </div>
+
+        <div class="tlx-intro">
+          <p>For each dimension below, rate your <em>overall</em> experience across all areas of your life (work, home, caregiving, relationships) using a scale of <strong>1–10</strong>.</p>
+        </div>
+
+        <div class="form-group likert-group" data-field="tlx_mental">
+          <label class="form-label"><strong>Mental Demand</strong> — How mentally demanding is the overall combination of your responsibilities?</label>
+          <div class="scale-row">
+            <span class="scale-anchor">Low</span>
+            <div class="scale-options scale-10">
+              <label><input type="radio" name="tlx_mental" value="1" /><span>1</span></label>
+              <label><input type="radio" name="tlx_mental" value="2" /><span>2</span></label>
+              <label><input type="radio" name="tlx_mental" value="3" /><span>3</span></label>
+              <label><input type="radio" name="tlx_mental" value="4" /><span>4</span></label>
+              <label><input type="radio" name="tlx_mental" value="5" /><span>5</span></label>
+              <label><input type="radio" name="tlx_mental" value="6" /><span>6</span></label>
+              <label><input type="radio" name="tlx_mental" value="7" /><span>7</span></label>
+              <label><input type="radio" name="tlx_mental" value="8" /><span>8</span></label>
+              <label><input type="radio" name="tlx_mental" value="9" /><span>9</span></label>
+              <label><input type="radio" name="tlx_mental" value="10" /><span>10</span></label>
+            </div>
+            <span class="scale-anchor">High</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="tlx_temporal">
+          <label class="form-label"><strong>Time Pressure</strong> — How rushed or hurried do you feel in managing your daily responsibilities?</label>
+          <div class="scale-row">
+            <span class="scale-anchor">Low</span>
+            <div class="scale-options scale-10">
+              <label><input type="radio" name="tlx_temporal" value="1" /><span>1</span></label>
+              <label><input type="radio" name="tlx_temporal" value="2" /><span>2</span></label>
+              <label><input type="radio" name="tlx_temporal" value="3" /><span>3</span></label>
+              <label><input type="radio" name="tlx_temporal" value="4" /><span>4</span></label>
+              <label><input type="radio" name="tlx_temporal" value="5" /><span>5</span></label>
+              <label><input type="radio" name="tlx_temporal" value="6" /><span>6</span></label>
+              <label><input type="radio" name="tlx_temporal" value="7" /><span>7</span></label>
+              <label><input type="radio" name="tlx_temporal" value="8" /><span>8</span></label>
+              <label><input type="radio" name="tlx_temporal" value="9" /><span>9</span></label>
+              <label><input type="radio" name="tlx_temporal" value="10" /><span>10</span></label>
+            </div>
+            <span class="scale-anchor">High</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="tlx_effort">
+          <label class="form-label"><strong>Effort</strong> — How hard do you have to work (mentally and physically) to manage all your responsibilities?</label>
+          <div class="scale-row">
+            <span class="scale-anchor">Low</span>
+            <div class="scale-options scale-10">
+              <label><input type="radio" name="tlx_effort" value="1" /><span>1</span></label>
+              <label><input type="radio" name="tlx_effort" value="2" /><span>2</span></label>
+              <label><input type="radio" name="tlx_effort" value="3" /><span>3</span></label>
+              <label><input type="radio" name="tlx_effort" value="4" /><span>4</span></label>
+              <label><input type="radio" name="tlx_effort" value="5" /><span>5</span></label>
+              <label><input type="radio" name="tlx_effort" value="6" /><span>6</span></label>
+              <label><input type="radio" name="tlx_effort" value="7" /><span>7</span></label>
+              <label><input type="radio" name="tlx_effort" value="8" /><span>8</span></label>
+              <label><input type="radio" name="tlx_effort" value="9" /><span>9</span></label>
+              <label><input type="radio" name="tlx_effort" value="10" /><span>10</span></label>
+            </div>
+            <span class="scale-anchor">High</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="tlx_performance">
+          <label class="form-label"><strong>Perceived Performance</strong> — How successful do you feel in handling all your responsibilities?</label>
+          <div class="scale-row">
+            <span class="scale-anchor">Poor</span>
+            <div class="scale-options scale-10">
+              <label><input type="radio" name="tlx_performance" value="1" /><span>1</span></label>
+              <label><input type="radio" name="tlx_performance" value="2" /><span>2</span></label>
+              <label><input type="radio" name="tlx_performance" value="3" /><span>3</span></label>
+              <label><input type="radio" name="tlx_performance" value="4" /><span>4</span></label>
+              <label><input type="radio" name="tlx_performance" value="5" /><span>5</span></label>
+              <label><input type="radio" name="tlx_performance" value="6" /><span>6</span></label>
+              <label><input type="radio" name="tlx_performance" value="7" /><span>7</span></label>
+              <label><input type="radio" name="tlx_performance" value="8" /><span>8</span></label>
+              <label><input type="radio" name="tlx_performance" value="9" /><span>9</span></label>
+              <label><input type="radio" name="tlx_performance" value="10" /><span>10</span></label>
+            </div>
+            <span class="scale-anchor">Excellent</span>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="tlx_frustration">
+          <label class="form-label"><strong>Frustration / Stress</strong> — How stressed, frustrated, or irritated are you about your overall workload?</label>
+          <div class="scale-row">
+            <span class="scale-anchor">Low</span>
+            <div class="scale-options scale-10">
+              <label><input type="radio" name="tlx_frustration" value="1" /><span>1</span></label>
+              <label><input type="radio" name="tlx_frustration" value="2" /><span>2</span></label>
+              <label><input type="radio" name="tlx_frustration" value="3" /><span>3</span></label>
+              <label><input type="radio" name="tlx_frustration" value="4" /><span>4</span></label>
+              <label><input type="radio" name="tlx_frustration" value="5" /><span>5</span></label>
+              <label><input type="radio" name="tlx_frustration" value="6" /><span>6</span></label>
+              <label><input type="radio" name="tlx_frustration" value="7" /><span>7</span></label>
+              <label><input type="radio" name="tlx_frustration" value="8" /><span>8</span></label>
+              <label><input type="radio" name="tlx_frustration" value="9" /><span>9</span></label>
+              <label><input type="radio" name="tlx_frustration" value="10" /><span>10</span></label>
+            </div>
+            <span class="scale-anchor">High</span>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="form-group">
+          <label class="form-label" for="sleep_quality">How would you rate your <strong>sleep quality</strong> over the past two weeks?</label>
+          <div class="radio-group" data-field="sleep_quality">
+            <label class="radio-card"><input type="radio" name="sleep_quality" value="1" /><span>Very poor</span></label>
+            <label class="radio-card"><input type="radio" name="sleep_quality" value="2" /><span>Poor</span></label>
+            <label class="radio-card"><input type="radio" name="sleep_quality" value="3" /><span>Fair</span></label>
+            <label class="radio-card"><input type="radio" name="sleep_quality" value="4" /><span>Good</span></label>
+            <label class="radio-card"><input type="radio" name="sleep_quality" value="5" /><span>Excellent</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">How much <strong>personal time</strong> (hobbies, rest, socialising for yourself) do you typically have?</label>
+          <div class="radio-group" data-field="personal_time">
+            <label class="radio-card"><input type="radio" name="personal_time" value="1" /><span>Almost none</span></label>
+            <label class="radio-card"><input type="radio" name="personal_time" value="2" /><span>Very little</span></label>
+            <label class="radio-card"><input type="radio" name="personal_time" value="3" /><span>Some</span></label>
+            <label class="radio-card"><input type="radio" name="personal_time" value="4" /><span>Adequate</span></label>
+            <label class="radio-card"><input type="radio" name="personal_time" value="5" /><span>Plenty</span></label>
+          </div>
+        </div>
+
+        <div class="form-group likert-group" data-field="overwhelm">
+          <label class="form-label">I feel cognitively overwhelmed by the volume of things I need to keep track of.</label>
+          <div class="likert-scale">
+            <span class="likert-anchor">Never</span>
+            <div class="likert-options">
+              <label><input type="radio" name="overwhelm" value="1" /><span>1</span></label>
+              <label><input type="radio" name="overwhelm" value="2" /><span>2</span></label>
+              <label><input type="radio" name="overwhelm" value="3" /><span>3</span></label>
+              <label><input type="radio" name="overwhelm" value="4" /><span>4</span></label>
+              <label><input type="radio" name="overwhelm" value="5" /><span>5</span></label>
+            </div>
+            <span class="likert-anchor">Always</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="open_text">Is there anything else you would like to share about your experience of mental workload? <span class="optional">(Optional)</span></label>
+          <textarea id="open_text" name="open_text" class="textarea-input" rows="5"
+            placeholder="Please share any additional thoughts, experiences, or context you feel is relevant..."></textarea>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─────────────── THANK YOU / RESULTS ─────────────── -->
+    <section class="survey-section" id="section-complete">
+      <div class="card thank-you-card">
+        <div class="check-icon">✓</div>
+        <h2>Thank you for participating!</h2>
+        <p class="lead">
+          Your responses have been recorded. Below is a brief summary of your scores.
+          You can download your full data as a CSV file for your records.
+        </p>
+
+        <div class="score-summary" id="scoreSummary">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="downloadCSV()">
+            ⬇ Download My Data (CSV)
+          </button>
+          <button class="btn btn-secondary" onclick="restartSurvey()">
+            ↺ Start Again
+          </button>
+        </div>
+
+        <p class="disclaimer">
+          <strong>Note:</strong> This tool does not transmit any data externally. All responses remain
+          in your browser. If you wish to share your data with a researcher, use the CSV download above.
+        </p>
+      </div>
+    </section>
+
+    <!-- NAVIGATION CONTROLS -->
+    <div class="nav-controls" id="navControls" hidden>
+      <button class="btn btn-ghost" id="btnBack" onclick="navigateSection(-1)">← Back</button>
+      <div class="validation-msg" id="validationMsg"></div>
+      <button class="btn btn-primary" id="btnNext" onclick="navigateSection(1)">Next →</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Women's Mental Workload Study &nbsp;·&nbsp; Research instrument &nbsp;·&nbsp; All data stays in your browser</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

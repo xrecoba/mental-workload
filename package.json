@@ -1,0 +1,19 @@
+{
+  "name": "mental-workload-survey",
+  "version": "0.1.0",
+  "description": "Responsive survey to collect data about mental workload of women",
+  "private": true,
+  "scripts": {
+    "lint:js":   "eslint script.js",
+    "lint:html": "htmlhint index.html",
+    "lint:css":  "stylelint styles.css",
+    "lint":      "npm run lint:js && npm run lint:html && npm run lint:css",
+    "test":      "npm run lint"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "htmlhint": "^1.1.4",
+    "stylelint": "^16.0.0",
+    "stylelint-config-standard": "^36.0.0"
+  }
+}
